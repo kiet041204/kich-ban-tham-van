@@ -80,11 +80,19 @@ section:first-child{margin-top:0}
 .open .chev{transform:translateY(2px) rotate(225deg)}
 .foot{display:flex;justify-content:center;margin-top:16px}
 .foot .pill{min-height:44px;font-size:13px}
-.bar .ib{position:relative;padding:0}
+.bar .ib{padding:0;transition:padding .25s,background .2s}
 .bar .ib.keep{padding:0 12px}
-.bar .ib:not(.keep) span{position:absolute;top:calc(100% + 6px);right:0;margin:0;background:var(--right);color:#fff;border-radius:10px;font-size:13px;line-height:30px;pointer-events:none}
-.bar .ib.show:not(.keep) span,.bar .ib:not(.keep):hover span{margin:0;padding:0 10px}
-@media (hover:none){.bar .ib:not(.show):not(.keep) span{opacity:0;max-width:0;padding:0}}
+@media (hover:hover){
+.bar .ib:not(.keep):hover,.bar .ib:not(.keep):focus-visible{padding:0 14px;background:var(--left)}
+.bar .ib:not(.keep):hover span,.bar .ib:not(.keep):focus-visible span{max-width:190px;opacity:1;margin-left:7px}
+.bar .ib.show:not(.keep):not(:hover):not(:focus-visible){padding:0;background:none}
+.bar .ib.show:not(.keep):not(:hover):not(:focus-visible) span{max-width:0;opacity:0;margin:0}
+}
+@media (hover:none){
+.bar .ib{position:relative}
+.bar .ib:not(.keep) span{position:absolute;top:calc(100% + 6px);right:0;margin:0;background:var(--right);color:#fff;border-radius:10px;font-size:13px;line-height:30px;pointer-events:none;max-width:0;opacity:0;padding:0}
+.bar .ib.show:not(.keep) span{margin:0;max-width:190px;opacity:1;padding:0 10px}
+}
 @media (prefers-reduced-motion:reduce){.ib span{transition:none}}
 .pill{min-height:44px;padding:7px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
 </style></head><body>
@@ -241,7 +249,7 @@ let shown=null, shownT, sync={icon:'cloud',text:'Đang nối…'};
 function icon(name,label,fn,keep,key=label){
   const b=el('button','ib'+(shown===key?' show':'')+(keep?' keep':''));b.type='button';
   b.innerHTML='<svg viewBox="0 0 24 24">'+ICONS[name]+'</svg>';b.append(el('span','',label));
-  b.setAttribute('aria-label',label);b.title=label;
+  b.setAttribute('aria-label',label);
   b.onclick=e=>{e.stopPropagation();if(!editing)sel=null;shown=key;clearTimeout(shownT);shownT=setTimeout(()=>{shown=null;document.querySelectorAll('.ib.show').forEach(x=>x.classList.remove('show'));$('dock').classList.remove('busy')},1600);
     document.querySelectorAll('.ib.show').forEach(x=>x.classList.remove('show'));b.classList.add('show');fn();if(!b.isConnected)render();else if(!sel)document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'))};
   return b;
