@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kịch bản tham vấn Minh Khang</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root{--bg:#faf9f9;--card:#fff;--ink:#1d1a1b;--mut:#6a6366;--left:#e8e6e7;--right:#2e0610;--rink:#fff;--line:#ece8e9;--accent:#2e0610}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Google Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;padding-bottom:90px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.sub{color:var(--mut);font-size:14px;margin-top:6px}
+.tools{position:sticky;top:0;z-index:20;background:rgba(250,249,249,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pill{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:500}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.status{font-size:12.5px;color:var(--mut);margin-top:10px}
+.body{display:none;padding:12px 0 4px}
+.open .body{display:block}
+.row{display:flex;gap:9px;align-items:flex-end;margin-top:4px;position:relative}
+.row.first{margin-top:16px}
+.row.c{flex-direction:row-reverse}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:#8d6e76;visibility:hidden}
+.row.c .av{background:var(--right)}
+.row.last .av{visibility:visible}
+.col{max-width:78%;display:flex;flex-direction:column;align-items:flex-start}
+.c .col{align-items:flex-end}
+.name{font-size:12.5px;color:var(--mut);margin:0 12px 3px}
+.bub{position:relative;padding:10px 16px;border-radius:22px;background:var(--left);white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer;animation:pop .28s ease-out both}
+.c .bub{background:var(--right);color:var(--rink)}
+.last .bub::after{content:"";position:absolute;bottom:0;left:-5px;width:18px;height:16px;background:inherit;clip-path:path("M18 0C18 10 10 15 0 16C7 16 13 15 18 11Z")}
+.row.c.last .bub::after{left:auto;right:-5px;transform:scaleX(-1)}
+.bub em{opacity:.62;font-size:14.5px}
+.bub[contenteditable]{outline:3px solid #e0a53c;cursor:text;min-width:160px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bub{animation:none}.chev{transition:none}}
+.note{display:flex;justify-content:center;margin:14px 0 2px}
+.note .bub{background:transparent;border:1px dashed #cfc8ca;color:var(--mut);font-size:13.5px;text-align:center;max-width:86%;padding:6px 14px}
+.act{display:none;gap:2px;margin:6px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:3px;box-shadow:0 4px 16px rgba(0,0,0,.1);flex-wrap:wrap}
+.act button{font-size:13px;padding:6px 11px;border-radius:14px;min-height:44px;min-width:44px}
+.act button:hover{background:var(--left)}
+.sel .act{display:flex}
+.note{flex-direction:column;align-items:center}
+.picking .bub{user-select:none}
+.picked .bub{box-shadow:0 0 0 3px #e0a53c}
+.picked .bub::before{content:"✓";position:absolute;top:-9px;left:-9px;width:22px;height:22px;border-radius:50%;background:#e0a53c;color:#fff;font-size:13px;display:grid;place-items:center;z-index:2}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:40;background:#222;color:#fff;border-radius:14px;padding:10px 16px;font-size:14px;display:none;gap:14px;align-items:center;white-space:nowrap}
+.toast button{color:#ffd27d;font-weight:700}
+dialog{margin:auto;border:0;border-radius:18px;padding:16px;width:min(560px,92vw);font:inherit}
+dialog textarea{width:100%;height:50vh;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.tools .wrap{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
+.face{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--right)}
+.ttl{flex:1;min-width:0}
+h1{font-size:17px;line-height:1.3}
+h1,.ttl p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl p{font-size:12.5px;line-height:1.4;color:var(--mut)}
+.bar{display:flex;flex:none}
+.ib{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 12px;border-radius:99px;color:var(--right);font-size:14px;font-weight:500;white-space:nowrap}
+.ib svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib span{max-width:0;overflow:hidden;opacity:0;transition:max-width .25s,opacity .2s,margin .25s}
+.ib.show{background:var(--left)}.ib.keep{background:var(--right);color:#fff}
+.ib.show span,.ib.keep span{max-width:190px;opacity:1;margin-left:7px}
+@media (hover:hover){.ib:hover{background:var(--left)}.ib.keep:hover{background:var(--right)}.ib:hover span{max-width:190px;opacity:1;margin-left:7px}}
+.bar.busy .ib:not(.show):not(.keep) span{display:none}
+.card>.ib{color:var(--mut)}
+.card>.ib span{display:none}
+.card>.ib.show{padding:0;background:var(--left);color:var(--right)}
+main.wrap{padding-top:16px}
+section{margin-top:12px;scroll-margin-top:74px}
+section:first-child{margin-top:0}
+.card{display:flex;align-items:center;background:var(--card);padding-right:4px;border-radius:16px;box-shadow:0 1px 6px rgba(46,6,16,.07)}
+.open .card{position:sticky;top:66px;z-index:10;box-shadow:0 3px 14px rgba(46,6,16,.1)}
+.head{flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;min-height:60px;padding:10px 4px 10px 12px;cursor:pointer}
+.num{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.open .num{color:#fff;background:var(--c)}
+.head h2{flex:1;min-width:0;font-size:16px;line-height:1.3}
+.time{flex:none;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.chev{width:7px;height:7px;flex:none;margin:0 2px;border:solid var(--mut);border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.open .chev{transform:translateY(2px) rotate(225deg)}
+.foot{display:flex;justify-content:center;margin-top:16px}
+.foot .pill{min-height:44px;font-size:13px}
+.bar .ib{position:relative;padding:0}
+.bar .ib.keep{padding:0 12px}
+.bar .ib:not(.keep) span{position:absolute;top:calc(100% + 6px);right:0;margin:0;background:var(--right);color:#fff;border-radius:10px;font-size:13px;line-height:30px;pointer-events:none}
+.bar .ib.show:not(.keep) span,.bar .ib:not(.keep):hover span{margin:0;padding:0 10px}
+@media (hover:none){.bar .ib:not(.show):not(.keep) span{opacity:0;max-width:0;padding:0}}
+@media (prefers-reduced-motion:reduce){.ib span{transition:none}}
+.pill{min-height:44px;padding:7px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+</style></head><body>
+<header class="tools"><div class="wrap">
+<span class="face" aria-hidden="true">MK</span>
+<div class="ttl"><h1>Minh Khang</h1><p>Buổi đầu · 18 phút</p></div>
+<div class="bar" id="dock"></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<div class="toast" id="toast"></div>
+<dialog id="dlg"><b>Chưa chép tự động được</b><textarea id="dlgText" readonly></textarea><form method="dialog"><button class="pill">Đóng</button></form></dialog>
+<script>
+const DATA=[{"title": "Làm quen", "time": "0 – 3 phút", "lines": [["N", "Cả hai bật camera, vô Google Meet. Bấm ghi màn hình trước, để chạy luôn."], ["T", "A, anh thấy em rồi nè. Em nghe anh rõ không?"], ["C", "Dạ… rõ. Anh nghe em được không?"], ["T", "Rõ luôn. Em đang ngồi đâu đó, có tiện nói chuyện không?"], ["C", "Dạ ở phòng trọ. Thằng bạn cùng phòng đi làm rồi, em đóng cửa luôn."], ["T", "Vậy tốt. Anh cũng đóng cửa ngồi một mình. Mạng có rớt thì em vô lại link này, anh chờ."], ["C", "(cười) Dạ."], ["N", "Chờ một chút. Đừng vội nói."], ["T", "Anh giới thiệu chút nha. Anh là người làm tham vấn, bữa nay ngồi nghe em thôi. Em muốn anh kêu em là gì?"], ["C", "Dạ… Minh Khang."], ["T", "Minh Khang. Ok. Ở nhà cũng kêu vậy hả?"], ["C", "Dạ không, ở nhà kêu là Bi. (cười) Mà thôi, kêu Minh Khang đi anh."], ["T", "Ừ, vậy Minh Khang. Mình nói trước mấy cái này xíu cho em yên tâm nha. Em kể gì trong đây là anh giữ, không đem đi kể lung tung."], ["C", "Dạ."], ["T", "Trừ một trường hợp thôi, là em hay ai đó đang nguy hiểm. Lúc đó anh phải báo, mà cũng nói với em trước, không có làm sau lưng em."], ["C", "Dạ… em hiểu."], ["T", "Còn buổi này mình ghi màn hình để nộp bài cho môn học, chỉ thầy coi. Em ok không?"], ["C", "Dạ ok. Mà… thấy nó đang ghi, hơi run."], ["T", "Ừ, anh cũng hơi run nè. (cười) Cứ kệ nó đi, lát là quên à."], ["C", "Dạ."], ["T", "Câu nào em không muốn nói thì bảo “cái này bỏ qua”, vậy là anh bỏ qua. Không cần giải thích."], ["C", "Dạ. Mà em nói chuyện hơi lộn xộn á."], ["T", "Lộn xộn cũng được. Anh không chấm điểm văn đâu."], ["C", "(cười) Dạ."]]}, {"title": "Nghe chuyện", "time": "3 – 7 phút", "lines": [["T", "Rồi… hôm nay anh giúp gì được cho em nè?"], ["N", "Minh Khang cúi mặt. Im lâu, chừng 6 giây. Đừng lấp chỗ trống."], ["T", "Minh Khang ơi?"], ["C", "Dạ."], ["T", "Không sao. Thở cái đi."], ["C", "(hít vô) Anh ơi…"], ["T", "Ơi, anh nghe."], ["C", "Chỉ em cách ngủ được không anh?"], ["T", "…Ngủ hả?"], ["C", "Dạ. Em chỉ cần ngủ được thôi. Mấy cái kia em tự lo."], ["T", "Ừm. Mấy cái kia… là cái gì?"], ["C", "Thì… (cười) chắc cũng không có gì to tát đâu anh."], ["C", "Kiểu… ai đi học mà chẳng mệt. Thằng bạn cùng phòng nói em nghĩ nhiều thôi."], ["T", "Bạn nói vậy. Còn em, em thấy sao?"], ["C", "Em… (gãi đầu) Em không biết nữa. Mà bạn em nói cũng đúng á. Ai chẳng vậy. Nhưng mà…"], ["T", "Nhưng mà?"], ["C", "Em đuối."], ["T", "Đuối."], ["C", "Dạ. Đuối á. Kiểu sáng mở mắt ra là muốn ngủ tiếp."], ["T", "Lâu chưa em?"], ["C", "Chừng… hai tháng? Dạ, hai tháng. Từ hồi em đi làm."], ["T", "Làm gì đó?"], ["C", "Dạ quán cà phê, ca tối. Bưng bê, pha chế, lau bàn, cái gì cũng làm hết. (cười)"], ["T", "Cái gì cũng làm hết ha."], ["C", "Dạ, tại quán thiếu người. Hôm qua em còn làm đổ nguyên ly trà đào lên bàn khách."], ["T", "Trời. Rồi sao?"], ["C", "Khách cũng không la. Mà em… tự nhiên em muốn khóc. Có ly trà đào thôi á anh."], ["N", "Im chừng 3 giây. Gật nhẹ."], ["T", "Có ly trà đào thôi… mà muốn khóc."], ["C", "Dạ. (cười gượng) Vô duyên ghê."], ["T", "Anh không thấy vô duyên. Nghe giống như trong người em chất đầy rồi, đụng nhẹ cái là tràn."], ["C", "Dạ… chắc vậy."], ["T", "Mà quán đông không em?"], ["C", "Tối đông lắm anh. Nhất là cuối tuần, đứng muốn rụng cái chân. Có bữa em quên luôn mình chưa ăn gì."], ["T", "Đứng từ chiều tới tối, mà bụng trống."], ["C", "Dạ. Mà lúc đông thì lại đỡ, tại không có rảnh mà nghĩ."], ["T", "Hết khách thì sao?"], ["C", "Hết khách là… mấy chuyện kia nó ùa về. (nhún vai) Lau bàn mà đầu óc đâu đâu."], ["T", "Đi làm về là mấy giờ?"], ["C", "Mười rưỡi nghỉ, về tới phòng gần mười một. Tắm xong là mười một rưỡi."], ["T", "Rồi bài vở?"], ["C", "Thì… em mở máy ra. Em mở đàng hoàng luôn á. Xong ngồi nhìn."], ["T", "Nhìn cái màn hình."], ["C", "Dạ, nhìn. Đọc một đoạn ba bốn lần không vô. Rồi em lướt điện thoại, lướt xong thấy mình tệ."], ["T", "Tệ?"], ["C", "Lười. Em lười."], ["T", "Em đi học cả ngày, đi làm tới mười rưỡi… rồi kêu mình lười?"], ["C", "(im) … Nghe anh nói vậy thì cũng kỳ. Mà lúc đó em thấy vậy thiệt."], ["T", "Ừm. Lúc đó thấy vậy thiệt. Anh hiểu."]]}, {"title": "Hỏi kỹ hơn", "time": "7 – 12 phút", "lines": [["T", "Mà sao hồi đó em tính đi làm?"], ["C", "Dạ ba em bị giảm lương. Công ty ba cắt giờ."], ["T", "Ba kêu em đi làm hả?"], ["C", "Không, không. Ba không kêu. Mẹ còn cản nữa. Em tự nói."], ["T", "Em nói sao?"], ["C", "Em nói “để con tự lo tiền trọ”. Nói mạnh miệng lắm. (cười) Kiểu con lớn rồi, ba mẹ khỏi lo."], ["T", "Lỡ nói mạnh rồi ha."], ["C", "Dạ. Giờ mà kêu đuối thì… quê lắm."], ["T", "Quê với ba mẹ, hay với chính em?"], ["C", "(nghĩ) … Cả hai. Mà chắc với em nhiều hơn."], ["T", "Ừ."], ["C", "Ba em kiểu ít nói á. Bữa em nói vậy, ba không nói gì, chỉ gắp cho em miếng cá."], ["N", "Giọng nhỏ lại. Người tham vấn chờ."], ["C", "Vậy đó. Nên em không muốn ba phải lo nữa."], ["T", "Miếng cá đó em còn nhớ tới giờ."], ["C", "(mắt đỏ) Dạ. Kỳ ha, có miếng cá…"], ["T", "Không kỳ. Em thương ba."], ["C", "(gật, không nói)"], ["N", "Im chừng 5 giây. Vẫn nhìn vô camera, gật nhẹ."], ["T", "Cứ từ từ. Không gấp."], ["C", "Dạ… em xin lỗi."], ["T", "Xin lỗi gì. Khóc ở đây không phải xin lỗi ai hết."], ["C", "(lau mắt) Dạ. Ok em nói tiếp được."], ["T", "Ở quán, người ta nhờ ở lại thêm thì em sao?"], ["C", "Ở lại. Anh quản lý dễ thương lắm, mà hay kiểu “Khang ơi giúp anh xíu”. Xíu của ảnh là một tiếng."], ["T", "(cười) Xíu dài dữ. Rồi em có từ chối được lần nào chưa?"], ["C", "Chưa. Em ngại. Sợ ảnh nghĩ em làm cho có."], ["T", "Ở nhà thì không muốn ba mẹ lo, ra quán thì sợ anh quản lý buồn."], ["C", "(khựng lại) … Ủa, ha. Em toàn sợ người ta phiền."], ["T", "Anh cũng mới nghĩ tới đó. Đúng không thì em sửa anh."], ["C", "Dạ đúng á. Mà em không để ý."], ["T", "Còn trên trường, dạo này sao?"], ["C", "Dạ… (cúi xuống, xoay cái ly) Bình thường."], ["T", "Ừm."], ["N", "Đừng hỏi dồn. Chờ."], ["C", "…Không bình thường."], ["T", "Ừ."], ["C", "Em rớt giữa kỳ."], ["T", "…Một môn?"], ["C", "Dạ một môn. Kế toán. (nói nhanh) Mà đề không khó đâu, tại em. Bữa trước thi em làm tới mười một giờ, về ôn tới ba giờ, vô phòng thi cái đầu trắng bóc."], ["T", "Trắng bóc."], ["C", "Dạ. Công thức em thuộc á, ngồi đó không nhớ ra cái nào. Ngó qua ngó lại người ta viết rào rào."], ["T", "Lúc coi điểm thì sao?"], ["C", "Em tắt máy. Úp xuống luôn. Ngồi chắc… nửa tiếng."], ["T", "Rồi?"], ["C", "Rồi đi làm. Cười nói bình thường. “Dạ anh chị uống gì ạ.” (cười mà mắt đỏ)"], ["T", "Trong bụng thì đang rớt môn, ngoài miệng “anh chị uống gì”."], ["C", "Dạ."], ["T", "Hồi trước em học sao?"], ["C", "Cũng được á. Cấp ba em toàn khá giỏi. Mẹ hay khoe với hàng xóm. (thở ra) Nên giờ mới kỳ."], ["T", "Kỳ sao?"], ["C", "Kiểu… thằng Bi học giỏi đâu mất rồi. Em nhìn cái điểm mà em không nhận ra em luôn."], ["T", "Em buồn vì điểm, mà còn buồn vì thấy mình không giống mình."], ["C", "(nghĩ một lúc) Dạ. Giống vậy á."], ["T", "Chuyện này em nói với ai chưa?"], ["C", "Chưa. Anh là người đầu tiên á."], ["T", "…Cảm ơn em. Giữ một mình mấy bữa nay chắc nặng."], ["C", "Dạ. Mẹ gọi hỏi “thi cử sao con”, em nói “ổn mẹ”. Cúp máy xong em muốn đập đầu."], ["T", "Em sợ cái gì nhất, nếu mẹ biết?"], ["C", "Sợ mẹ không la."], ["T", "Không la?"], ["C", "Dạ. Mẹ mà la thì đỡ. Mẹ sẽ nói “thôi con nghỉ làm đi, để ba mẹ ráng”. Rồi ba mẹ ăn uống kham khổ… tại em."], ["N", "Để yên vài giây."], ["T", "Vậy là em im, để ba mẹ khỏi phải ráng."], ["C", "Dạ."], ["N", "Im lâu. Đừng nói gì hết."], ["C", "Em mệt rồi."], ["N", "Đợi 5 giây rồi mới lên tiếng."], ["T", "Ừ. Anh nghe rồi."], ["T", "Tối ngủ được không em?"], ["C", "Không anh. Nằm xuống cái não nó mở họp."], ["T", "(cười) Họp những gì?"], ["C", "Bài chưa làm. Tiền trọ. Môn rớt. Rồi “rớt nữa là xong đời”."], ["T", "Câu đó tới hoài hả?"], ["C", "Dạ, câu đó hoài. Tức ngực luôn á. Có bữa em trùm mền khóc, sợ thằng bạn nghe."], ["T", "Khóc mà còn phải canh cho khỏi ai nghe."], ["C", "Dạ."], ["T", "Mấy giờ thì ngủ được?"], ["C", "Một, hai giờ. Sáu rưỡi dậy."], ["T", "Ăn uống sao?"], ["C", "Bữa đực bữa cái. Tối hay uống ly sữa trừ cơm."], ["T", "Còn bạn bè?"], ["C", "Tụi nó rủ em từ chối hoài, giờ ít rủ rồi. Cũng… hơi buồn. Mà đi thì tốn tiền."], ["T", "Hồi trước rảnh em hay làm gì?"], ["C", "Sáng em chạy bộ. Nghe nhạc. Giờ chạy xe thì nghe được hai bài."], ["T", "Anh hỏi thẳng em một câu nha. Ai mệt kiểu này anh cũng hỏi. Có lúc nào em nghĩ tới chuyện làm đau mình, hay không muốn sống nữa không?"], ["C", "(lắc đầu liền) Dạ không. Không có. Em chỉ muốn ngủ một giấc thiệt đã thôi."], ["T", "Ừ. Vậy anh ghi nhận. Mà bữa nào trong đầu có ý đó, dù chỉ thoáng qua, em nói liền với anh hoặc người em tin nha."], ["C", "Dạ."], ["T", "Em muốn nghỉ xíu không?"], ["C", "Dạ thôi, em đang nói được."]]}, {"title": "Mục tiêu", "time": "12 – 16 phút", "lines": [["T", "Vậy anh nói lại coi anh nghe đúng chưa. Hai tháng nay em vừa học vừa làm để đỡ ba mẹ. Ngủ có mấy tiếng, ăn thất thường, ngồi vô bàn không vô chữ. Rớt một môn mà chưa dám nói, vì sợ ba mẹ lại ráng thêm. Sót gì không?"], ["C", "(ngồi im một lúc) … Nghe anh đọc ra một lượt… ghê ha."], ["T", "Ghê sao?"], ["C", "Nhiều vậy. Hèn chi."], ["T", "Ừ. Chừng đó thì ai cũng đuối. Đâu phải tại em dở."], ["C", "(gật, cắn môi) Lâu rồi mới nghe câu đó."], ["T", "Hai tháng nay có bữa nào đỡ đỡ không?"], ["C", "Có… chủ nhật rồi quán cúp điện, được nghỉ. Em ngủ tới trưa, rồi gọi mẹ nói tào lao."], ["T", "Tào lao gì?"], ["C", "Mẹ kể con mèo nhà đẻ. (cười) Bốn con."], ["T", "Bốn con luôn. Bữa đó em thấy sao?"], ["C", "Nhẹ. Không ai hỏi điểm."], ["T", "Vậy ngủ được, với nói chuyện với mẹ, là em nhẹ."], ["C", "Dạ… ủa, em tưởng nói chuyện với mẹ là mệt."], ["T", "Mệt là khúc hỏi điểm. Khúc con mèo thì không."], ["C", "Dạ. Đúng ha."], ["T", "Mệt vậy mà sáng em vẫn đi học, chiều vẫn đi làm. Cái gì kéo em dậy nổi?"], ["C", "(cười) Đồng hồ báo thức."], ["T", "(cười) Ngoài cái đồng hồ."], ["C", "…Chắc tại em muốn ra trường đàng hoàng. Với em không muốn ba nghĩ là ba làm em khổ."], ["T", "Em đuối mà vẫn tính cho người khác được. Cái đó là sức của em đó."], ["C", "Em không thấy em mạnh."], ["T", "Không cần thấy liền. Anh chỉ nói cái anh nghe được thôi."], ["T", "Nếu gặp nhau thêm vài bữa, em muốn cái gì khác đi?"], ["C", "Ngủ. Với đừng rớt nữa. Với… một ngày nào đó nói được với ba mẹ."], ["T", "Ba cái. Làm cái nào trước?"], ["C", "Ngủ anh. Không ngủ thì em không tính được cái gì hết."], ["T", "Ok. Vậy từ giờ tới tuần sau, có cái gì nhỏ xíu mà em làm được không?"], ["C", "Bớt lướt điện thoại."], ["T", "“Bớt” là bao nhiêu?"], ["C", "(cười) Bị bắt bẻ. Dạ… mười hai giờ em để điện thoại trên bàn, không đem lên giường."], ["T", "Mỗi đêm luôn?"], ["C", "Chắc không nổi. Bốn đêm."], ["T", "Bốn đêm. Được. Sáng dậy ghi một dòng: ngủ lúc mấy giờ, trong người sao. Quên bữa nào thì thôi."], ["C", "Dạ."], ["T", "Còn chuyện ba mẹ, chưa cần quyết. Khi nào em muốn, mình ngồi tính coi mở lời sao."], ["C", "Dạ. Để từ từ ha anh."], ["T", "Ừ, từ từ."]]}, {"title": "Chào", "time": "16 – 18 phút", "lines": [["T", "Gần hết giờ rồi. Nãy giờ em thấy sao?"], ["C", "Dạ đỡ. Em tính vô nói năm phút rồi tắt á."], ["T", "(cười) Năm phút dài dữ."], ["C", "(cười) Giống xíu của anh quản lý."], ["T", "Tuần sau em ghé được không?"], ["C", "Thứ năm em đi làm. Thứ bảy được không anh?"], ["T", "Được. Thứ bảy, chín giờ. Còn muốn hỏi gì trước khi tắt không?"], ["C", "(ngập ngừng) … Em có bị bệnh gì không anh?"], ["T", "Mới gặp một bữa, anh chưa dám nói gì hết. Anh thấy em đang quá tải. Mình theo dõi tiếp, cần thêm người chuyên môn khác thì anh nói thẳng với em."], ["C", "Dạ. Vậy em đỡ lo."], ["T", "Về nhớ ăn cơm nha. Cơm, không phải sữa."], ["C", "(cười) Dạ. Em chào anh."], ["N", "Vẫy chào nhau, thân chủ rời phòng họp rồi mới dừng ghi."]]}];
+const COLORS=['#2f7d5b','#b86a00','#7a4aa0','#b13a3a','#2f5f8f','#0d7f7f','#5f6f2f'];
+const $=id=>document.getElementById(id);
+const base=new Map();
+DATA.forEach((s,i)=>s.lines.forEach((l,n)=>base.set('s'+i+'-'+n,{sec:i,ord:(n+1)*1000,who:l[0],text:l[1],del:false})));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let over=load('kb-local5',{}), open=new Set(load('kb-open5',[]));
+let picking=false, picked=new Set(), sel=null, editing=null, db=null, dirty=false;
+const fill=t=>t;
+const line=id=>over[id]||base.get(id);
+function lines(sec){
+  const ids=new Set([...base.keys(),...Object.keys(over)]);
+  return [...ids].map(id=>({id,...line(id)})).filter(l=>l.sec===sec&&!l.del).sort((a,b)=>a.ord-b.ord||a.id.localeCompare(b.id));
+}
+const nameOf=w=>w==='T'?'Tham vấn':w==='C'?'Minh Khang':'';
+const plain=l=>l.who==='N'?'['+fill(l.text)+']':nameOf(l.who)+': '+fill(l.text);
+const secText=i=>(i+1)+'. '+DATA[i].title+' ('+DATA[i].time+')\n\n'+lines(i).map(plain).join('\n');
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function btn(txt,fn,cls){const b=el('button',cls,txt);b.type='button';b.onclick=e=>{e.stopPropagation();fn()};return b}
+function rich(node,text){
+  text.split(/(\([^()]*\))/).forEach(p=>{if(!p)return;node.append(p[0]==='('&&p.endsWith(')')?el('em','',p):document.createTextNode(p))});
+}
+let seen=new Set();
+function render(){
+  if(editing){dirty=true;return}
+  const main=$('main');main.textContent='';
+  DATA.forEach((s,i)=>{
+    const sc=el('section',open.has(i)?'open':'');sc.id='p'+(i+1);sc.style.setProperty('--c',COLORS[i]);
+    const ls=lines(i);
+    const h=btn('',()=>{if(!editing)sel=null;open.has(i)?open.delete(i):open.add(i);save('kb-open5',[...open]);seen.clear();render()},'head');
+    
+    h.append(el('span','num',i+1),el('h2','',s.title),el('span','time',s.time.replace(' – ','–').replace(' phút','′')),el('span','chev'));h.setAttribute('aria-expanded',open.has(i));
+    const card=el('div','card');card.append(h);
+    const allOn=ls.length>0&&ls.every(l=>picked.has(l.id));
+    card.append(picking
+      ?icon('check',allOn?'Bỏ chọn phần này':'Chọn cả phần',()=>{ls.forEach(l=>allOn?picked.delete(l.id):picked.add(l.id));render()})
+      :icon('copy','Chép cả phần '+(i+1),()=>copy(secText(i),'Đã chép phần '+(i+1))));
+    sc.append(card);
+    if(open.has(i)){
+      const body=el('div','body');
+      if(!ls.length)body.append(btn('+ Thêm câu',()=>add(i,null),'pill'));
+      ls.forEach((l,n)=>body.append(row(l,ls[n-1],ls[n+1])));
+      const foot=el('div','foot');
+      foot.append(btn('▴ Thu gọn phần '+(i+1),()=>{sel=null;open.delete(i);save('kb-open5',[...open]);seen.clear();render();$('p'+(i+1)).scrollIntoView({block:'start'})},'pill'));
+      body.append(foot);
+      sc.append(body);
+    }
+    main.append(sc);
+  });
+  dock();
+}
+function row(l,prev,next){
+  const note=l.who==='N';
+  const r=el('div',note?'note':'row '+(l.who==='C'?'c':'t')+(!prev||prev.who!==l.who?' first':'')+(!next||next.who!==l.who?' last':''));
+  if(sel===l.id&&!picking)r.classList.add('sel');
+  if(picked.has(l.id))r.classList.add('picked');
+  r.dataset.id=l.id;
+  const b=el('div','bub');rich(b,fill(l.text));
+  if(seen.has(l.id))b.style.animation='none';seen.add(l.id);
+  b.onclick=()=>{
+    if(editing)return;
+    if(picking){picked.has(l.id)?picked.delete(l.id):picked.add(l.id)}else sel=sel===l.id?null:l.id;
+    render();
+  };
+  const act=el('div','act');
+  act.append(btn('Chép',()=>copy(plain(l),'Đã chép 1 câu')),btn('Sửa',()=>edit(l.id)),btn('Thêm dưới',()=>add(l.sec,l)),
+    btn('Đổi bên',()=>put(l.id,{who:l.who==='T'?'C':l.who==='C'?'N':'T'})),btn('Xoá',()=>remove(l.id)));
+  if(note){r.append(b,act)}else{
+    const col=el('div','col');
+    if(!prev||prev.who!==l.who)col.append(el('div','name',nameOf(l.who)));
+    col.append(b,act);r.append(el('div','av',l.who==='T'?'TV':'MK'),col);
+  }
+  return r;
+}
+function put(id,patch){
+  const cur=line(id);
+  const next={sec:cur.sec,ord:cur.ord,who:cur.who,text:cur.text,del:cur.del,...patch};
+  over[id]=next;save('kb-local5',over);push(id);render();
+}
+const queue={};
+function push(id){
+  if(!db)return;
+  const doc={...over[id]};
+  queue[id]=(queue[id]||Promise.resolve()).then(()=>db.doc('lines/'+id).set(doc))
+    .catch(()=>{sync={icon:'off',text:'Chưa lưu chung được'};dock();toast('Chưa lưu chung được, bản sửa nằm trên máy này')});
+}
+function add(sec,after){
+  const ls=lines(sec);
+  const i=after?ls.findIndex(l=>l.id===after.id):-1;
+  const a=after?after.ord:0, z=ls[i+1]?ls[i+1].ord:a+1000;
+  const id='n-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  over[id]={sec,ord:(a+z)/2,who:after&&after.who==='T'?'C':'T',text:'',del:false};
+  sel=id;render();edit(id);
+}
+function edit(id){
+  const r=document.querySelector('[data-id="'+id+'"]');if(!r)return;
+  editing=id;
+  const b=r.querySelector('.bub'),l=line(id),before=fill(l.text);
+  b.textContent=before;b.setAttribute('contenteditable','plaintext-only');
+  if(!b.isContentEditable)b.setAttribute('contenteditable','true');
+  b.focus();getSelection().selectAllChildren(b);getSelection().collapseToEnd();
+  const act=r.querySelector('.act');act.textContent='';
+  let cancel=false;
+  const end=()=>{if(editing===id)b.onblur()};
+  const no=btn('Bỏ sửa',()=>{cancel=true;end()});
+  no.onmousedown=e=>{e.preventDefault()};
+  act.append(btn('Lưu',end),no);
+  b.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();end()}if(e.key==='Escape'){cancel=true;end()}};
+  b.onblur=()=>{
+    if(editing!==id)return;
+    const t=b.innerText.trim();editing=null;sel=null;seen.delete(id);
+    if(!base.has(id)&&l.text===''&&(cancel||!t)){delete over[id];render();return}
+    if(!cancel&&t&&t!==before){put(id,{text:t})}else render();
+    if(dirty){dirty=false;render()}
+  };
+}
+function remove(id){
+  put(id,{del:true});
+  toast('Đã xoá 1 câu',()=>put(id,{del:false}));
+}
+let tt;
+function toast(msg,undo){
+  const t=$('toast');t.textContent='';t.append(el('span','',msg));
+  if(undo)t.append(btn('Hoàn tác',()=>{t.style.display='none';undo()}));
+  t.style.display='flex';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',undo?6000:1800);
+}
+function copy(text,msg){
+  const fail=()=>{$('dlgText').value=text;$('dlg').showModal();$('dlgText').select()};
+  try{navigator.clipboard.writeText(text).then(()=>toast(msg),fail)}catch(e){fail()}
+}
+const ICONS={
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.500v6A2.500 2.500 0 0 0 5.500 15"/>',
+  check:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.500 12 2.500 2.500 4.500-5"/>',
+  down:'<path d="m7 6 5 5 5-5M7 13l5 5 5-5"/>',
+  up:'<path d="m7 11 5-5 5 5M7 18l5-5 5 5"/>',
+  x:'<path d="m7 7 10 10M17 7 7 17"/>',
+  cloud:'<path d="M7 18h10a4 4 0 0 0 .5-7.970A6 6 0 0 0 6 9.500 4.300 4.300 0 0 0 7 18Z"/>',
+  off:'<path d="M7 18h10a4 4 0 0 0 .5-7.970A6 6 0 0 0 6 9.500 4.300 4.300 0 0 0 7 18ZM4 4l16 16"/>'
+};
+let shown=null, shownT, sync={icon:'cloud',text:'Đang nối…'};
+function icon(name,label,fn,keep,key=label){
+  const b=el('button','ib'+(shown===key?' show':'')+(keep?' keep':''));b.type='button';
+  b.innerHTML='<svg viewBox="0 0 24 24">'+ICONS[name]+'</svg>';b.append(el('span','',label));
+  b.setAttribute('aria-label',label);b.title=label;
+  b.onclick=e=>{e.stopPropagation();if(!editing)sel=null;shown=key;clearTimeout(shownT);shownT=setTimeout(()=>{shown=null;document.querySelectorAll('.ib.show').forEach(x=>x.classList.remove('show'));$('dock').classList.remove('busy')},1600);
+    document.querySelectorAll('.ib.show').forEach(x=>x.classList.remove('show'));b.classList.add('show');fn();if(!b.isConnected)render();else if(!sel)document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'))};
+  return b;
+}
+function dock(){
+  const d=$('dock');d.textContent='';
+  if(picking){
+    const chosen=DATA.flatMap((_,i)=>lines(i)).filter(l=>picked.has(l.id));
+    d.append(icon('copy','Chép '+chosen.length+' câu',()=>{if(!chosen.length)return toast('Chưa chọn câu nào');copy(chosen.map(plain).join('\n'),'Đã chép '+chosen.length+' câu')},true),
+      icon('x','Xong',()=>setPick(false),false,'pick'));
+  }else{
+    const allOpen=open.size===DATA.length;
+    d.append(icon('copy','Chép toàn bộ',()=>copy(DATA.map((_,i)=>secText(i)).join('\n\n'),'Đã chép toàn bộ kịch bản')),
+      icon('check','Chọn nhiều câu',()=>setPick(true),false,'pick'),
+      icon(allOpen?'up':'down',allOpen?'Gập hết':'Mở hết',()=>{open=allOpen?new Set():new Set(DATA.map((_,i)=>i));save('kb-open5',[...open]);seen.clear();render()},false,'toggle'),
+      icon(sync.icon,sync.text,()=>toast(sync.text)));
+  }
+  d.classList.toggle('busy',!!d.querySelector('.show'));
+}
+function setPick(v){picking=v;picked.clear();sel=null;document.body.classList.toggle('picking',v);render()}
+function closeMenu(){if(sel&&!editing){sel=null;render()}}
+document.addEventListener('click',e=>{if(!e.target.closest('.bub,.act,.ib,.toast,dialog'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+render();
+(async()=>{
+  const offline=e=>{sync={icon:'off',text:'Chỉ lưu trên máy này'+(e&&e.code?' ('+e.code+')':'')};dock()};
+  let first=true;
+  try{
+    db=window.claude?.use?await window.claude.use('db'):null;
+    if(!db)return offline();
+    db.collection('lines').onSnapshot(snap=>{
+      const got={};snap.docs.forEach(d=>got[d.id]=d.data());
+      if(!snap.metadata?.fromCache){
+        const mine=first?Object.keys(over).filter(id=>!got[id]):[];first=false;
+        mine.forEach(id=>{got[id]=over[id]});
+        over=editing&&over[editing]?{...got,[editing]:over[editing]}:got;
+        mine.forEach(push);
+      }
+      else over={...over,...got};
+      save('kb-local5',over);
+      sync={icon:'cloud',text:'Đang lưu chung'};
+      render();
+    },offline);
+  }catch(e){db=null;offline()}
+})();
+</script>
+</body></html>
